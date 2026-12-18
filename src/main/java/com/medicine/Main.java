@@ -7,7 +7,13 @@ import java.util.*;
 public class Main {
 
     static Scanner sc = new Scanner(System.in);
-    static String FILE = "medicines.csv";
+
+    // Uses the Docker volume path when configured.
+    // Otherwise, uses medicines.csv in the project directory.
+    static String FILE = System.getenv().getOrDefault(
+            "MEDICINE_DATA_FILE",
+            "medicines.csv"
+    );
 
     public static void main(String[] args) {
 
@@ -121,11 +127,9 @@ public class Main {
 
                 if (expiry.isBefore(today)) {
                     System.out.println("EXPIRED");
-                }
-                else if (!expiry.isAfter(today.plusDays(30))) {
+                } else if (!expiry.isAfter(today.plusDays(30))) {
                     System.out.println("EXPIRING SOON");
-                }
-                else {
+                } else {
                     System.out.println("VALID");
                 }
             }
@@ -134,7 +138,4 @@ public class Main {
             System.out.println("Unable to read medicine records.");
         }
     }
- // Testing automatic Jenkins build through GitHub webhook
-    //ch
- // Live CI/CD pipeline demonstration
 }
