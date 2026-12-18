@@ -32,3 +32,9 @@ Maven builds and tests the application.
 
 Docker containerizes and runs the application.
 
+
+
+go hhomeCI/CD DEMONSTRATION
+
+Testing automatic GitHub webhook integration with Jenkins.
+
